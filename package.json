@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "validate:schemas": "node scripts/validate.mjs schemas schemas conformance/case.schema.json",
     "validate:openapi": "node scripts/validate.mjs openapi openapi",
     "validate:conformance": "node scripts/validate.mjs conformance conformance",
