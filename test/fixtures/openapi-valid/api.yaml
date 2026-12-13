@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info:
+  title: Sample
+  version: 1.0.0
+  license: { name: MIT, identifier: MIT }
+servers:
+  - url: https://example.test
+security: []
+paths:
+  /ping:
+    get:
+      operationId: ping
+      summary: Health check
+      description: Returns pong.
+      responses:
+        '200':
+          description: OK
