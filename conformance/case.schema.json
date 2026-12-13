@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flexweb conformance case",
+  "description": "One golden case. Runtimes feed `input` to the behavior under test and must produce `expected`.",
+  "type": "object",
+  "required": ["id", "description", "input", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Optional editor hint, e.g. \"../case.schema.json\".",
+      "type": "string"
+    },
+    "id": {
+      "description": "Stable, unique case id: `<category>.<name>` in kebab-case segments.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+    },
+    "description": {
+      "description": "What the case proves, in one sentence.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "input": {
+      "description": "Category-specific input (request, template, manifest, ...)."
+    },
+    "expected": {
+      "description": "Category-specific expected outcome."
+    }
+  }
+}

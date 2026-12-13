@@ -1,0 +1,1 @@
+{ "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://example.test/b.json", "type": "string", "format": "uri" }
