@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/role-field-grant.json",
+  "title": "Role field grant (table `role_field_grants`)",
+  "description": "One checked sensitive field group of a role (\"Cost and margin\"). Without a field grant the core strips the group's fields from API, UI and agent, and rejects filtering or sorting on them. Views never grant a field. Key: (site_id, role_id, resource, sensitive_group).",
+  "type": "object",
+  "required": ["site_id", "role_id", "resource", "sensitive_group", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
+    "role_id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "resource": { "$ref": "defs.json#/$defs/resource" },
+    "sensitive_group": { "$ref": "defs.json#/$defs/name", "description": "Sensitive group id declared for that resource in the app manifest." },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a", "resource": "quotiva.cliente", "sensitive_group": "costo_margen", "created_at": "2026-12-01T09:00:00Z" }
+  ]
+}
