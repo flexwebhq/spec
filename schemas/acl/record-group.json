@@ -9,7 +9,7 @@
   "properties": {
     "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
-    "app": { "$ref": "defs.json#/$defs/app_id" },
+    "app": { "$ref": "../common/ids.json#/$defs/app_id" },
     "resource": { "$ref": "defs.json#/$defs/name", "description": "Resource id inside the app, e.g. `cliente`." },
     "name": { "$ref": "defs.json#/$defs/label" },
     "description": { "$ref": "defs.json#/$defs/description" },
