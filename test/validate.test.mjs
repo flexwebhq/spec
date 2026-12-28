@@ -35,6 +35,31 @@ test('an unresolved $ref fails', () => {
   assert.match(r.stderr, /ref\.json: .*missing\.json/);
 });
 
+test('a schema with a well-formed x-flexweb-table and valid examples passes', () => {
+  const r = run('schemas', fixture('schemas-table-valid'));
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /schemas: 1 file\(s\) checked, 0 problem\(s\)/);
+});
+
+test('a malformed x-flexweb-table fails', () => {
+  const r = run('schemas', fixture('schemas-table-malformed'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /note\.json: invalid x-flexweb-table: \/unique must be array/);
+});
+
+test('an x-flexweb-table naming a column missing from properties fails', () => {
+  const r = run('schemas', fixture('schemas-table-unknown-column'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /note\.json: x-flexweb-table\.unique names unknown column "slug"/);
+});
+
+test('an example that does not match its schema fails', () => {
+  const r = run('schemas', fixture('schemas-bad-example'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /note\.json: examples\[1\] does not match the schema: \/id must be string/);
+  assert.doesNotMatch(r.stderr, /examples\[0\]/);
+});
+
 test('an empty or missing directory passes', () => {
   const r = run('schemas', fixture('does-not-exist'));
   assert.equal(r.status, 0);
