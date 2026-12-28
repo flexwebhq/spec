@@ -9,14 +9,33 @@
       "type": "string",
       "format": "uuid"
     },
-    "site_id": { "$ref": "#/$defs/uuid", "description": "Id of the owning site (the tenant). Every site-owned record carries it." },
-    "site_user_id": { "$ref": "#/$defs/uuid", "description": "Id of a site user (independent per site)." },
-    "platform_account_id": { "$ref": "#/$defs/uuid", "description": "Id of a platform account (agency, Flexweb or Ximware staff)." },
+    "id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Record id (alias of `uuid`)."
+    },
+    "site_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of the owning site (the tenant). Every site-owned record carries it."
+    },
+    "site_user_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of a site user (independent per site)."
+    },
+    "platform_account_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of a platform account (agency, Flexweb or Ximware staff)."
+    },
     "timestamp": {
       "description": "UTC instant in RFC 3339 form, always with the `Z` offset.",
       "type": "string",
       "format": "date-time",
       "pattern": "Z$"
+    },
+    "app_id": {
+      "description": "Installed app id, e.g. `quotiva`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64
     }
   }
 }
