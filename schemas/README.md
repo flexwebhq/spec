@@ -25,3 +25,20 @@ Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shar
 A schema may list valid instances in its root `examples` array. CI validates
 each example against its own schema, so examples double as fixtures for other
 repos.
+
+## Record tables
+
+A schema that describes a stored record may carry
+**`x-flexweb-table`**, the table it maps to. Engines derive their DDL from it.
+
+| Key | Meaning |
+| --- | --- |
+| `name` | Table name (`snake_case`). |
+| `primaryKey` | Primary key columns. |
+| `unique` | Unique constraints, each a list of columns. A column absent here is **not** unique. |
+| `indexes` | Non-unique indexes. |
+| `foreignKeys` | `{ columns, references: { table, columns }, onDelete: cascade \| restrict \| set_null }`. |
+| `exposure` | `site`: may appear in site API schemas. `platform`: platform API only. `internal`: never in any API schema (credentials). |
+| `platformOnly` | Columns that never appear in site API schemas, even when the table is `site`. |
+
+Every column named in it must be a property of the schema.
