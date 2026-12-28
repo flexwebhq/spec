@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/identity/phone-channel.json",
+  "title": "Phone channel",
+  "description": "A phone number of a site user and what it may be used for. Several users of the same site may share a number; when a code sent to a shared number is verified, the runtime shows an account selector with minimal data.",
+  "type": "object",
+  "required": ["id", "site_id", "site_user_id", "phone", "transport", "verified_at", "use_notification", "use_two_factor", "use_login_code", "use_recovery", "use_login_identifier", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/uuid" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "site_user_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id" },
+    "phone": { "$ref": "defs.json#/$defs/phone" },
+    "transport": { "enum": ["sms", "whatsapp"] },
+    "verified_at": { "oneOf": [{ "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }, { "type": "null" }] },
+    "use_notification": { "type": "boolean" },
+    "use_two_factor": { "type": "boolean", "description": "Fallback second factor; passkeys and authenticator apps are preferred (SIM-swap risk)." },
+    "use_login_code": { "type": "boolean" },
+    "use_recovery": { "type": "boolean" },
+    "use_login_identifier": { "type": "boolean", "description": "The number identifies the user at login; with a shared number the account selector applies." },
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
+  },
+  "allOf": [
+    {
+      "description": "Every use except notification requires a verified number.",
+      "if": { "properties": { "verified_at": { "type": "null" } } },
+      "then": { "properties": { "use_two_factor": { "const": false }, "use_login_code": { "const": false }, "use_recovery": { "const": false }, "use_login_identifier": { "const": false } } }
+    }
+  ],
+  "x-flexweb-table": {
+    "name": "phone_channels",
+    "primaryKey": ["id"],
+    "unique": [["site_user_id", "phone", "transport"]],
+    "indexes": [["site_id", "phone"]],
+    "foreignKeys": [
+      { "columns": ["site_id"], "references": { "table": "sites", "columns": ["id"] }, "onDelete": "cascade" },
+      { "columns": ["site_user_id"], "references": { "table": "site_users", "columns": ["id"] }, "onDelete": "cascade" }
+    ],
+    "exposure": "site"
+  },
+  "examples": [
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000501",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "site_user_id": "0194f0a0-0000-7000-8000-000000000101",
+      "phone": "+573001112233",
+      "transport": "whatsapp",
+      "verified_at": "2026-12-01T14:20:00Z",
+      "use_notification": true,
+      "use_two_factor": false,
+      "use_login_code": true,
+      "use_recovery": true,
+      "use_login_identifier": true,
+      "created_at": "2026-12-01T14:15:00Z"
+    },
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000502",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "site_user_id": "0194f0a0-0000-7000-8000-000000000102",
+      "phone": "+573001112233",
+      "transport": "sms",
+      "verified_at": null,
+      "use_notification": true,
+      "use_two_factor": false,
+      "use_login_code": false,
+      "use_recovery": false,
+      "use_login_identifier": false,
+      "created_at": "2026-12-01T15:20:00Z"
+    }
+  ]
+}

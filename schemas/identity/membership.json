@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/identity/membership.json",
+  "title": "Membership",
+  "description": "A platform account working in one site. It acts through its own site user in that site; the roles of that site are role assignments of that site user (ACL schemas), so the ACL always evaluates site users. Platform API only.",
+  "type": "object",
+  "required": ["id", "platform_account_id", "site_id", "site_user_id", "directory_id", "status", "created_at", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/uuid" },
+    "platform_account_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/platform_account_id" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "site_user_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id", "description": "The site user this membership acts as. Its credentials belong to the platform account." },
+    "directory_id": {
+      "oneOf": [{ "$ref": "defs.json#/$defs/directory_id" }, { "type": "null" }],
+      "description": "Set when the site shares a directory with other sites of the same company."
+    },
+    "status": { "enum": ["active", "suspended", "revoked"], "description": "Anything but active denies everything in the site." },
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
+  },
+  "x-flexweb-table": {
+    "name": "memberships",
+    "primaryKey": ["id"],
+    "unique": [["platform_account_id", "site_id"], ["site_user_id"]],
+    "indexes": [["site_id"], ["directory_id"]],
+    "foreignKeys": [
+      { "columns": ["platform_account_id"], "references": { "table": "platform_accounts", "columns": ["id"] }, "onDelete": "cascade" },
+      { "columns": ["site_id"], "references": { "table": "sites", "columns": ["id"] }, "onDelete": "cascade" },
+      { "columns": ["site_user_id"], "references": { "table": "site_users", "columns": ["id"] }, "onDelete": "cascade" }
+    ],
+    "exposure": "platform"
+  },
+  "examples": [
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000301",
+      "platform_account_id": "0194f0a0-0000-7000-8000-000000000201",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "site_user_id": "0194f0a0-0000-7000-8000-000000000105",
+      "directory_id": null,
+      "status": "active",
+      "created_at": "2026-11-21T08:00:00Z",
+      "updated_at": "2026-11-21T08:00:00Z"
+    }
+  ]
+}
