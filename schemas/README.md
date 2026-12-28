@@ -9,6 +9,19 @@ elements, design tokens, identity and ACL records.
   dangling `$ref` fails.
 
 CI (`schemas` job) validates each file against the 2020-12 metaschema in Ajv
-strict mode. Run it locally with `npm run validate:schemas`.
+strict mode and checks every root `examples` entry
+against its schema. Run it locally with `npm run validate:schemas`.
 
 Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shared ids (`uuid`, `site_id`, `site_user_id`, `platform_account_id`, `timestamp`) live in [`common/ids.json`](common/ids.json) and are referenced, never redefined.
+
+## Identifiers and layout
+
+- Other repos (for example `ui` MSW fixtures) reference schemas by `$id`.
+- `core/`: core records (`site.json`). `acl/`: roles, grants, groups and record
+  groups.
+
+## Examples
+
+A schema may list valid instances in its root `examples` array. CI validates
+each example against its own schema, so examples double as fixtures for other
+repos.

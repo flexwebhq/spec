@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validates the spec repository contents.
 //
-//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files
+//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files (+ their root `examples`)
 //   node scripts/validate.mjs openapi <dir>          OpenAPI 3.1 documents (+ Redocly lint)
 //   node scripts/validate.mjs conformance <dir>      golden case files against conformance/case.schema.json
 //
@@ -72,13 +72,22 @@ function validateSchemas(paths) {
     }
   }
 
-  // Compile after every schema is registered so cross-file $ref resolve.
+  // Compile after every schema is registered so cross-file $ref resolve,
+  // then check that each root-level example instance matches its own schema.
   for (const { file, key } of loaded) {
+    let validate;
     try {
-      ajv.getSchema(key);
+      validate = ajv.getSchema(key);
     } catch (err) {
       problems.push(`${file}: ${err.message}`);
+      continue;
     }
+    const examples = validate.schema.examples ?? [];
+    examples.forEach((example, i) => {
+      if (!validate(example)) {
+        problems.push(`${file}: examples[${i}] does not match the schema: ${formatErrors(validate.errors)}`);
+      }
+    });
   }
   return { files, problems };
 }
