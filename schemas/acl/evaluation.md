@@ -12,8 +12,8 @@ returns **zero rows** (`where: false`), never all rows.
 
 ## 1. Input and output
 
-Input: the site `S` (`id`, `acl_version`), the user `U` (`id`, `site_id`,
-`status`, `external`), the instant `now`, the installed manifests, and the
+Input: the site `S` (`id`, `acl_version`), the site user `U` (`id`,
+`site_id`, `status`, `external`), the instant `now`, the installed manifests, and the
 requested permission `P` = `<app>.<resource>.<action>` (core permissions:
 `<resource>.<action>`). The resource of `P` is `R` = `P` without its last
 segment.
@@ -39,10 +39,12 @@ Any failure while evaluating (§3, §4) yields `allowed: false`,
 
 ## 3. Effective roles and grants
 
-1. **Effective roles** of `U`: roles assigned with `user_id = U.id`, plus roles
+1. **Effective roles** of `U`: roles assigned with `site_user_id = U.id`, plus roles
    assigned to a user group that has `U` as a member. An assignment whose
    `expires_at` is not null and `≤ now` is ignored. Roles are flat: no parent,
-   no inheritance; `copied_from` is ignored.
+   no inheritance; `copied_from` is ignored. The ACL always evaluates a site
+   user: a platform account acts in a site through the site user of its
+   membership, and roles are never assigned to a platform account.
 2. **Grants for `P`**: every grant of an effective role whose `permission`
    equals `P`, split into allows `A` and denies `D`.
 3. **External users** (`U.external = true`) never hold core permissions: any
@@ -99,7 +101,7 @@ rejects filtering or sorting on them. Views never grant a field.
   field grants) and installed manifests may be cached, for at most **5
   minutes**. The resolved WHERE tree lives for one request. Query results are
   **never** cached.
-- Cache key: `acl:<site_id>:<acl_version>:<user_id>`.
+- Cache key: `acl:<site_id>:<acl_version>:<site_user_id>`.
 - `S.acl_version` increments on every change of roles, grants, field grants,
   assignments, user groups or their members, record groups or their members,
   users, or installed manifests of the site. An entry under an older version

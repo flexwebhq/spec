@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["id", "name", "acl_version", "created_at", "updated_at"],
   "properties": {
-    "id": { "$ref": "../common/ids.json#/$defs/id" },
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "name": { "type": "string", "minLength": 1, "maxLength": 200 },
     "acl_version": {
       "description": "Incremented on every change of roles, grants, groups, record groups, users or installed manifests of the site. Part of every ACL cache key (see acl/evaluation.md).",

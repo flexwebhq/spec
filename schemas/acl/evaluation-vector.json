@@ -59,8 +59,8 @@
             "type": "object",
             "required": ["role_id"],
             "additionalProperties": false,
-            "properties": { "role_id": { "$ref": "#/$defs/ref" }, "user_id": { "$ref": "#/$defs/ref" }, "group_id": { "$ref": "#/$defs/ref" }, "expires_at": { "oneOf": [{ "$ref": "../common/ids.json#/$defs/timestamp" }, { "type": "null" }] } },
-            "oneOf": [{ "properties": { "user_id": true }, "required": ["user_id"] }, { "properties": { "group_id": true }, "required": ["group_id"] }]
+            "properties": { "role_id": { "$ref": "#/$defs/ref" }, "site_user_id": { "$ref": "#/$defs/ref" }, "group_id": { "$ref": "#/$defs/ref" }, "expires_at": { "oneOf": [{ "$ref": "../common/ids.json#/$defs/timestamp" }, { "type": "null" }] } },
+            "oneOf": [{ "properties": { "site_user_id": true }, "required": ["site_user_id"] }, { "properties": { "group_id": true }, "required": ["group_id"] }]
           }
         },
         "manifest": {

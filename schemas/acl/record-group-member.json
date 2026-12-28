@@ -8,8 +8,8 @@
   "additionalProperties": false,
   "properties": {
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
-    "record_group_id": { "$ref": "../common/ids.json#/$defs/id" },
-    "record_id": { "$ref": "../common/ids.json#/$defs/id", "description": "Id of a record of the group's resource." },
+    "record_group_id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "record_id": { "$ref": "../common/ids.json#/$defs/uuid", "description": "Id of a record of the group's resource." },
     "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
   },
   "examples": [
