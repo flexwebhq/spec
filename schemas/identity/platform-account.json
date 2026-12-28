@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.flexweb.co/schemas/identity/platform-account.json",
+  "title": "Platform account",
+  "description": "One identity of agency, Flexweb or Ximware staff across sites. It works in a site through a membership. Platform API only: never in a site API schema.",
+  "type": "object",
+  "required": ["id", "email", "email_verified_at", "display_name", "status", "created_at", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "ids.json#/$defs/platform_account_id" },
+    "email": { "$ref": "ids.json#/$defs/email", "description": "Unique in the instance." },
+    "email_verified_at": { "oneOf": [{ "$ref": "ids.json#/$defs/timestamp" }, { "type": "null" }] },
+    "display_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "status": { "enum": ["invited", "active", "suspended"] },
+    "created_at": { "$ref": "ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "ids.json#/$defs/timestamp" }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "active" } } }, "then": { "properties": { "email_verified_at": { "type": "string" } } } }
+  ],
+  "x-flexweb-table": {
+    "name": "platform_accounts",
+    "primaryKey": ["id"],
+    "unique": [["email"]],
+    "exposure": "platform"
+  },
+  "examples": [
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000201",
+      "email": "diana@ximware.com",
+      "email_verified_at": "2026-11-20T10:00:00Z",
+      "display_name": "Diana Torres (Ximware)",
+      "status": "active",
+      "created_at": "2026-11-20T09:50:00Z",
+      "updated_at": "2026-11-20T10:00:00Z"
+    }
+  ]
+}
