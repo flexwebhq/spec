@@ -20,7 +20,8 @@ against its schema. Run it locally with `npm run validate:schemas`.
 - Shared ids (`id`, `site_id`, `user_id`, `timestamp`, `app_id`) live in
   [`common/ids.json`](common/ids.json); reference them, never redefine them.
 - `core/`: core records (`site.json`). `acl/`: roles, grants, groups and record
-  groups.
+  groups; the normative evaluation algorithm is
+  [`acl/evaluation.md`](acl/evaluation.md).
 
 ## Examples
 
