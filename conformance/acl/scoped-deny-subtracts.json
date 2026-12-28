@@ -1,0 +1,50 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "acl.scoped-deny-subtracts",
+  "description": "A deny scoped to a record group is subtracted (AND NOT) from what the allow grants.",
+  "input": {
+    "now": "2026-12-28T10:00:00Z",
+    "site": { "id": "s-icyp", "acl_version": 42 },
+    "user": { "id": "u-ana", "site_id": "s-icyp", "status": "active", "external": false },
+    "record_groups": [{ "id": "rg-clave", "site_id": "s-icyp", "resource": "quotiva.cliente", "members": ["c-7"] }],
+    "roles": [
+      {
+        "id": "r-vendedor",
+        "grants": [
+          { "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "todos" },
+          { "permission": "quotiva.cliente.ver", "effect": "deny", "scope": { "record_group": "rg-clave" } }
+        ]
+      }
+    ],
+    "assignments": [{ "role_id": "r-vendedor", "user_id": "u-ana" }],
+    "manifest": {
+      "resources": {
+        "quotiva.cliente": {
+          "require_rule": true,
+          "scopes": {
+            "propios": { "field": "owner_id", "op": "eq", "value": "$user.id" },
+            "mi_equipo": { "field": "team_id", "op": "in", "value": "$user.group_ids" },
+            "todos": true
+          },
+          "sensitive_groups": {
+            "costo_margen": ["descuento_maximo", "margen"],
+            "datos_personales": ["documento", "notas_internas"]
+          }
+        }
+      }
+    },
+    "request": { "permission": "quotiva.cliente.ver" }
+  },
+  "expected": {
+    "allowed": true,
+    "reason": "granted",
+    "where": {
+      "all": [
+        { "field": "site_id", "op": "eq", "value": "s-icyp" },
+        { "not": { "field": "id", "op": "in", "value": ["c-7"] } }
+      ]
+    },
+    "stripped_fields": ["descuento_maximo", "documento", "margen", "notas_internas"],
+    "cache_key": "acl:s-icyp:42:u-ana"
+  }
+}

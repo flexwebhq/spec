@@ -1,0 +1,35 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "acl.zero-rows-without-scope",
+  "description": "A permission with no applicable grant is denied and returns zero rows, not all rows.",
+  "input": {
+    "now": "2026-12-28T10:00:00Z",
+    "site": { "id": "s-icyp", "acl_version": 42 },
+    "user": { "id": "u-ana", "site_id": "s-icyp", "status": "active", "external": false },
+    "roles": [
+      {
+        "id": "r-vendedor",
+        "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "propios" }]
+      }
+    ],
+    "assignments": [{ "role_id": "r-vendedor", "user_id": "u-ana" }],
+    "manifest": {
+      "resources": {
+        "quotiva.cliente": {
+          "require_rule": true,
+          "scopes": {
+            "propios": { "field": "owner_id", "op": "eq", "value": "$user.id" },
+            "mi_equipo": { "field": "team_id", "op": "in", "value": "$user.group_ids" },
+            "todos": true
+          },
+          "sensitive_groups": {
+            "costo_margen": ["descuento_maximo", "margen"],
+            "datos_personales": ["documento", "notas_internas"]
+          }
+        }
+      }
+    },
+    "request": { "permission": "quotiva.cliente.editar" }
+  },
+  "expected": { "allowed": false, "reason": "no_grant", "where": false, "cache_key": "acl:s-icyp:42:u-ana" }
+}
