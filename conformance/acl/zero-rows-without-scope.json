@@ -12,7 +12,7 @@
         "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "propios" }]
       }
     ],
-    "assignments": [{ "role_id": "r-vendedor", "user_id": "u-ana" }],
+    "assignments": [{ "role_id": "r-vendedor", "site_user_id": "u-ana" }],
     "manifest": {
       "resources": {
         "quotiva.cliente": {

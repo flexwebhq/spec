@@ -2,25 +2,25 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.flexweb.co/acl/role-assignment.json",
   "title": "Role assignment (table `role_assignments`)",
-  "description": "Gives a role to exactly one user (direct role) or one user group (every member receives it). An assignment with `expires_at` in the past is ignored. A role containing core permissions (`usuarios.*`, `roles.*`, `auditoria.*`) is rejected for an external user.",
+  "description": "Gives a role to exactly one subject: a site user (direct role) or a user group (every member receives it). The subject is never a platform account: a platform account acts in a site through its membership's own site user, so the ACL always evaluates site users. An assignment with `expires_at` in the past is ignored. A role containing core permissions (`usuarios.*`, `roles.*`, `auditoria.*`) is rejected for an external user.",
   "type": "object",
   "required": ["id", "site_id", "role_id", "created_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "../common/ids.json#/$defs/id" },
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
-    "role_id": { "$ref": "../common/ids.json#/$defs/id" },
-    "user_id": { "$ref": "../common/ids.json#/$defs/user_id" },
-    "group_id": { "$ref": "../common/ids.json#/$defs/id" },
+    "role_id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "site_user_id": { "$ref": "../common/ids.json#/$defs/site_user_id" },
+    "group_id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "expires_at": { "oneOf": [{ "$ref": "../common/ids.json#/$defs/timestamp" }, { "type": "null" }] },
     "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
   },
   "oneOf": [
-    { "properties": { "user_id": true }, "required": ["user_id"] },
+    { "properties": { "site_user_id": true }, "required": ["site_user_id"] },
     { "properties": { "group_id": true }, "required": ["group_id"] }
   ],
   "examples": [
-    { "id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "user_id": "9c8b7a6f-5e4d-4c3b-8a29-1f0e9d8c7b6a", "expires_at": null, "created_at": "2026-12-01T09:00:00Z" },
+    { "id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "site_user_id": "9c8b7a6f-5e4d-4c3b-8a29-1f0e9d8c7b6a", "expires_at": null, "created_at": "2026-12-01T09:00:00Z" },
     { "id": "6f7a8b9c-0d1e-4f2a-9b3c-4d5e6f7a8b9c", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "group_id": "3e4f5a6b-7c8d-4e9f-8a0b-1c2d3e4f5a6b", "expires_at": "2027-06-30T23:59:59Z", "created_at": "2026-12-02T09:00:00Z" }
   ]
 }

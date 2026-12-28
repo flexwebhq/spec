@@ -22,7 +22,7 @@
         "field_grants": [{ "resource": "quotiva.cliente", "sensitive_group": "costo_margen" }]
       }
     ],
-    "assignments": [{ "role_id": "r-zona-norte", "user_id": "u-ana" }],
+    "assignments": [{ "role_id": "r-zona-norte", "site_user_id": "u-ana" }],
     "manifest": {
       "resources": {
         "quotiva.cliente": {

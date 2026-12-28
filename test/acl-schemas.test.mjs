@@ -53,18 +53,20 @@ test('roles are flat: no parent, a copy keeps only provenance', () => {
 });
 
 test('a role assignment targets exactly one user or one group', () => {
-  const a = { id: GROUP, site_id: SITE, role_id: ROLE, user_id: USER, expires_at: null, created_at: ts };
+  const a = { id: GROUP, site_id: SITE, role_id: ROLE, site_user_id: USER, expires_at: null, created_at: ts };
   assert.equal(check('acl/role-assignment.json', a), true);
-  const { user_id, ...toGroup } = a;
+  const { site_user_id, ...toGroup } = a;
   assert.equal(check('acl/role-assignment.json', { ...toGroup, group_id: GROUP, expires_at: ts }), true);
   assert.equal(check('acl/role-assignment.json', { ...a, group_id: GROUP }), false);
   assert.equal(check('acl/role-assignment.json', toGroup), false);
+  assert.equal(check('acl/role-assignment.json', { ...toGroup, platform_account_id: USER }), false, 'never a platform account');
+  assert.equal(check('acl/role-assignment.json', { ...toGroup, user_id: USER }), false);
 });
 
 test('field grants, groups and record groups have their required shape', () => {
   assert.equal(check('acl/role-field-grant.json', { site_id: SITE, role_id: ROLE, resource: 'quotiva.cliente', sensitive_group: 'costo_margen', created_at: ts }), true);
   assert.equal(check('acl/role-field-grant.json', { site_id: SITE, role_id: ROLE, resource: 'quotiva.cliente', field: 'margen', created_at: ts }), false);
-  assert.equal(check('acl/group-member.json', { site_id: SITE, group_id: GROUP, user_id: USER, created_at: ts }), true);
+  assert.equal(check('acl/group-member.json', { site_id: SITE, group_id: GROUP, site_user_id: USER, created_at: ts }), true);
   const rg = { id: RG, site_id: SITE, app: 'quotiva', resource: 'cliente', name: 'Zona norte', created_at: ts, updated_at: ts };
   assert.equal(check('acl/record-group.json', rg), true);
   assert.equal(check('acl/record-group.json', { ...rg, conditions: [] }), false, 'membership is manual in v1');

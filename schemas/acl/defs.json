@@ -3,6 +3,12 @@
   "$id": "https://schemas.flexweb.co/acl/defs.json",
   "title": "ACL shared definitions",
   "$defs": {
+    "app_id": {
+      "description": "Installed app id, e.g. `quotiva`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64
+    },
     "permission": {
       "description": "`<app>.<resource>.<action>` for app permissions; core permissions use `<resource>.<action>` (`usuarios.invitar`, `roles.editar`, `auditoria.ver`, `usuarios.ver_como`, `sitio.ajustes`).",
       "type": "string",
@@ -24,17 +30,37 @@
     "scope": {
       "description": "What rows a grant touches: `null` = the whole site, a named scope declared by the app, or an admin-defined record group. Free-form conditions do not exist.",
       "oneOf": [
-        { "type": "null" },
-        { "$ref": "#/$defs/name" },
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/name"
+        },
         {
           "type": "object",
-          "required": ["record_group"],
+          "required": [
+            "record_group"
+          ],
           "additionalProperties": false,
-          "properties": { "record_group": { "$ref": "../common/ids.json#/$defs/id" } }
+          "properties": {
+            "record_group": {
+              "$ref": "../common/ids.json#/$defs/uuid"
+            }
+          }
         }
       ]
     },
-    "label": { "type": "string", "minLength": 1, "maxLength": 200 },
-    "description": { "type": ["string", "null"], "maxLength": 2000 }
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
   }
 }

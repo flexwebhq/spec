@@ -12,7 +12,7 @@
         "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "todos" }]
       }
     ],
-    "assignments": [{ "role_id": "r-gerente", "user_id": "u-ana" }],
+    "assignments": [{ "role_id": "r-gerente", "site_user_id": "u-ana" }],
     "cache": [
       {
         "key": "acl:s-icyp:42:u-ana",

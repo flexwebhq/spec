@@ -7,7 +7,7 @@
   "required": ["id", "site_id", "name", "created_at", "updated_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "../common/ids.json#/$defs/id" },
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
     "name": { "$ref": "defs.json#/$defs/label" },
     "description": { "$ref": "defs.json#/$defs/description" },

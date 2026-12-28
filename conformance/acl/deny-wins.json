@@ -16,7 +16,10 @@
         "grants": [{ "permission": "quotiva.cliente.exportar", "effect": "deny", "scope": null }]
       }
     ],
-    "assignments": [{ "role_id": "r-gerente", "user_id": "u-ana" }, { "role_id": "r-sin-exportar", "user_id": "u-ana" }],
+    "assignments": [
+      { "role_id": "r-gerente", "site_user_id": "u-ana" },
+      { "role_id": "r-sin-exportar", "site_user_id": "u-ana" }
+    ],
     "manifest": {
       "resources": {
         "quotiva.cliente": {
