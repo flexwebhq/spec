@@ -35,6 +35,13 @@ test('an unresolved $ref fails', () => {
   assert.match(r.stderr, /ref\.json: .*missing\.json/);
 });
 
+test('a schema whose own example does not match it fails', () => {
+  const r = run('schemas', fixture('schemas-bad-example'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /s\.json: examples\[1\] does not match the schema: \/n must be integer/);
+  assert.doesNotMatch(r.stderr, /examples\[0\]/);
+});
+
 test('an empty or missing directory passes', () => {
   const r = run('schemas', fixture('does-not-exist'));
   assert.equal(r.status, 0);

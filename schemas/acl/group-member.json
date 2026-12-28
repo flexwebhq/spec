@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/group-member.json",
+  "title": "User group member (table `group_members`)",
+  "description": "Membership of one site user in one user group. Key: (site_id, group_id, user_id).",
+  "type": "object",
+  "required": ["site_id", "group_id", "user_id", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
+    "group_id": { "$ref": "../common/ids.json#/$defs/id" },
+    "user_id": { "$ref": "../common/ids.json#/$defs/user_id" },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "group_id": "3e4f5a6b-7c8d-4e9f-8a0b-1c2d3e4f5a6b", "user_id": "9c8b7a6f-5e4d-4c3b-8a29-1f0e9d8c7b6a", "created_at": "2026-12-01T09:00:00Z" }
+  ]
+}
