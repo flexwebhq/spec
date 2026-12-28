@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/where-tree.json",
+  "title": "Engine-neutral filter tree",
+  "description": "The row filter the core builds from scopes (evaluation.md §4). Each runtime translates it to SQL for PostgreSQL, MySQL, MariaDB and SQLite, binding every `value` as a parameter. `true` matches every row, `false` matches none. In app manifests the same shape describes named scopes, where a string value starting with `$` is a variable (`$user.id`, `$user.group_ids`, `$user.role_ids`, `$user.site_id`, `$now`).",
+  "$ref": "#/$defs/node",
+  "$defs": {
+    "node": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "$ref": "#/$defs/all" },
+        { "$ref": "#/$defs/any" },
+        { "$ref": "#/$defs/not" },
+        { "$ref": "#/$defs/compare" },
+        { "$ref": "#/$defs/compare_list" },
+        { "$ref": "#/$defs/null_check" }
+      ]
+    },
+    "all": { "type": "object", "required": ["all"], "additionalProperties": false, "properties": { "all": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/node" } } } },
+    "any": { "type": "object", "required": ["any"], "additionalProperties": false, "properties": { "any": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/node" } } } },
+    "not": { "type": "object", "required": ["not"], "additionalProperties": false, "properties": { "not": { "$ref": "#/$defs/node" } } },
+    "field": {
+      "description": "A column of the resource, or `<relation>.<column>` for one declared relation (one hop max).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)?$"
+    },
+    "scalar": { "type": ["string", "number", "boolean"] },
+    "compare": {
+      "type": "object",
+      "required": ["field", "op", "value"],
+      "additionalProperties": false,
+      "properties": { "field": { "$ref": "#/$defs/field" }, "op": { "enum": ["eq", "ne", "lt", "lte", "gt", "gte"] }, "value": { "$ref": "#/$defs/scalar" } }
+    },
+    "compare_list": {
+      "type": "object",
+      "required": ["field", "op", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "$ref": "#/$defs/field" },
+        "op": { "enum": ["in", "not_in"] },
+        "value": { "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/scalar" }, "uniqueItems": true }, { "type": "string", "pattern": "^\\$" }] }
+      }
+    },
+    "null_check": {
+      "type": "object",
+      "required": ["field", "op"],
+      "additionalProperties": false,
+      "properties": { "field": { "$ref": "#/$defs/field" }, "op": { "enum": ["is_null", "not_null"] } }
+    }
+  },
+  "examples": [
+    false,
+    { "all": [
+      { "field": "site_id", "op": "eq", "value": "s-icyp" },
+      { "any": [{ "field": "owner_id", "op": "eq", "value": "u-ana" }, { "field": "id", "op": "in", "value": ["c-1", "c-2"] }] },
+      { "not": { "field": "id", "op": "in", "value": ["c-9"] } }
+    ] }
+  ]
+}

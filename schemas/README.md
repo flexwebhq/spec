@@ -18,7 +18,8 @@ Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shar
 
 - Other repos (for example `ui` MSW fixtures) reference schemas by `$id`.
 - `core/`: core records (`site.json`). `acl/`: roles, grants, groups and record
-  groups.
+  groups; the normative evaluation algorithm is
+  [`acl/evaluation.md`](acl/evaluation.md).
 
 ## Examples
 
