@@ -1,0 +1,26 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "identity.person-key-unverified",
+  "description": "An unverified email has no person key.",
+  "tags": [
+    "person-key"
+  ],
+  "input": {
+    "instance_key": {
+      "id": "test-2026a",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    },
+    "email_verified": false,
+    "emails": [
+      "nuevo.vendedor@imagencorporativaypublicitaria.com"
+    ]
+  },
+  "expected": {
+    "results": [
+      {
+        "normalized_email": "nuevo.vendedor@imagencorporativaypublicitaria.com",
+        "person_key": null
+      }
+    ]
+  }
+}
