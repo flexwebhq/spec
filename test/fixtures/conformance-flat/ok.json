@@ -1,0 +1,1 @@
+{ "id": "sample.ok", "description": "A valid case.", "input": {}, "expected": { "status": 200 } }

@@ -1,0 +1,23 @@
+{
+  "name": "@flexwebhq/spec",
+  "private": true,
+  "description": "Flexweb specification tooling: schema, OpenAPI and conformance validation.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate:schemas": "node scripts/validate.mjs schemas schemas conformance/case.schema.json",
+    "validate:openapi": "node scripts/validate.mjs openapi openapi",
+    "validate:conformance": "node scripts/validate.mjs conformance conformance",
+    "validate": "npm run validate:schemas && npm run validate:openapi && npm run validate:conformance"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.91.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.1"
+  }
+}
