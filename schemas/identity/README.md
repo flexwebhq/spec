@@ -11,6 +11,8 @@ Who a person is in Flexweb. `$id` base: `https://spec.flexweb.co/schemas/identit
 | [`platform-account.json`](platform-account.json) | `platform_accounts` | platform | Staff identity across sites |
 | [`membership.json`](membership.json) | `memberships` | platform | A platform account in one site, acting as one site user |
 
+Person key derivation: [`person-key.md`](person-key.md).
+
 ## Rules
 
 - **Site users are independent per site.** The same email may register in two
