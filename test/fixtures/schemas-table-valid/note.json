@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/note.json",
+  "type": "object",
+  "required": ["id", "site_id", "slug"],
+  "properties": {
+    "id": { "type": "string" },
+    "site_id": { "type": "string" },
+    "slug": { "type": "string" },
+    "secret": { "type": ["string", "null"] }
+  },
+  "x-flexweb-table": {
+    "name": "notes",
+    "primaryKey": ["id"],
+    "unique": [["site_id", "slug"]],
+    "indexes": [["secret"]],
+    "foreignKeys": [{ "columns": ["site_id"], "references": { "table": "sites", "columns": ["id"] }, "onDelete": "cascade" }],
+    "exposure": "site",
+    "platformOnly": ["secret"]
+  },
+  "examples": [{ "id": "n1", "site_id": "s1", "slug": "hello", "secret": null }]
+}

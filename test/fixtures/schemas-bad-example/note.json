@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/note.json",
+  "type": "object",
+  "required": ["id"],
+  "properties": { "id": { "type": "string" } },
+  "additionalProperties": false,
+  "examples": [{ "id": "n1" }, { "id": 7 }]
+}
