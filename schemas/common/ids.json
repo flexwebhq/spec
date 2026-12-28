@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/common/ids.json",
+  "title": "Shared identifiers and scalars",
+  "description": "Reference these definitions instead of redefining ids. Every runtime generates ids; clients never choose them.",
+  "$defs": {
+    "id": {
+      "description": "Record id: a UUID string.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "site_id": {
+      "$ref": "#/$defs/id",
+      "description": "Id of the owning site (the tenant). Every site-owned record carries it."
+    },
+    "user_id": {
+      "$ref": "#/$defs/id",
+      "description": "Id of a site user."
+    },
+    "timestamp": {
+      "description": "UTC instant in RFC 3339 form, always with the `Z` offset.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}
