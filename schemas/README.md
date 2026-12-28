@@ -10,3 +10,5 @@ elements, design tokens, identity and ACL records.
 
 CI (`schemas` job) validates each file against the 2020-12 metaschema in Ajv
 strict mode. Run it locally with `npm run validate:schemas`.
+
+Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shared ids (`uuid`, `id`, `site_id`, `site_user_id`, `platform_account_id`, `timestamp`, `app_id`) live in [`common/ids.json`](common/ids.json) and are referenced, never redefined.

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/common/ids.json",
+  "title": "Shared identifiers and scalars",
+  "description": "Reference these definitions instead of redefining ids. Runtimes generate ids (UUIDv7 recommended, so ids sort by creation time); clients never choose them.",
+  "$defs": {
+    "uuid": {
+      "description": "Record id: a UUID string. UUIDv7 is recommended; any version is accepted.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Record id (alias of `uuid`)."
+    },
+    "site_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of the owning site (the tenant). Every site-owned record carries it."
+    },
+    "site_user_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of a site user (independent per site)."
+    },
+    "platform_account_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Id of a platform account (agency, Flexweb or Ximware staff)."
+    },
+    "timestamp": {
+      "description": "UTC instant in RFC 3339 form, always with the `Z` offset.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "app_id": {
+      "description": "Installed app id, e.g. `quotiva`.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64
+    }
+  }
+}
