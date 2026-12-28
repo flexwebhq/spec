@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
-    "role_id": { "$ref": "../common/ids.json#/$defs/id" },
+    "role_id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "resource": { "$ref": "defs.json#/$defs/resource" },
     "sensitive_group": { "$ref": "defs.json#/$defs/name", "description": "Sensitive group id declared for that resource in the app manifest." },
     "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }

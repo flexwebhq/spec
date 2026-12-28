@@ -7,9 +7,9 @@
   "required": ["id", "site_id", "role_id", "permission", "effect", "scope", "created_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "../common/ids.json#/$defs/id" },
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
-    "role_id": { "$ref": "../common/ids.json#/$defs/id" },
+    "role_id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "permission": { "$ref": "defs.json#/$defs/permission" },
     "effect": { "description": "`deny` always wins over any `allow` (see evaluation.md).", "enum": ["allow", "deny"] },
     "scope": { "$ref": "defs.json#/$defs/scope" },

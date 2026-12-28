@@ -12,13 +12,11 @@ CI (`schemas` job) validates each file against the 2020-12 metaschema in Ajv
 strict mode and checks every root `examples` entry
 against its schema. Run it locally with `npm run validate:schemas`.
 
+Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shared ids (`uuid`, `site_id`, `site_user_id`, `platform_account_id`, `timestamp`) live in [`common/ids.json`](common/ids.json) and are referenced, never redefined.
+
 ## Identifiers and layout
 
-- Every schema has a stable `$id` under `https://schemas.flexweb.co/`, mirroring
-  its path (`schemas/acl/role.json` → `https://schemas.flexweb.co/acl/role.json`).
-  Other repos (for example `ui` MSW fixtures) reference these URIs.
-- Shared ids (`id`, `site_id`, `user_id`, `timestamp`, `app_id`) live in
-  [`common/ids.json`](common/ids.json); reference them, never redefine them.
+- Other repos (for example `ui` MSW fixtures) reference schemas by `$id`.
 - `core/`: core records (`site.json`). `acl/`: roles, grants, groups and record
   groups.
 

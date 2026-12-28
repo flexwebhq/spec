@@ -7,15 +7,15 @@
   "required": ["id", "site_id", "name", "origin", "system", "created_at", "updated_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "../common/ids.json#/$defs/id" },
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
     "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
     "name": { "$ref": "defs.json#/$defs/label" },
     "description": { "$ref": "defs.json#/$defs/description" },
     "origin": { "description": "`site`: created by the site admin. `app`: accepted from an app's suggested roles.", "enum": ["site", "app"] },
-    "app": { "$ref": "../common/ids.json#/$defs/app_id", "description": "App whose suggested role this came from; only when origin is `app`." },
+    "app": { "$ref": "defs.json#/$defs/app_id", "description": "App whose suggested role this came from; only when origin is `app`." },
     "suggested_role": { "$ref": "defs.json#/$defs/name", "description": "Suggested role id in that app's manifest; only when origin is `app`." },
     "system": { "description": "System roles (e.g. the site administrator) cannot be deleted.", "type": "boolean" },
-    "copied_from": { "description": "Provenance only: the role this one was copied from. Never a link; evaluation ignores it.", "oneOf": [{ "$ref": "../common/ids.json#/$defs/id" }, { "type": "null" }] },
+    "copied_from": { "description": "Provenance only: the role this one was copied from. Never a link; evaluation ignores it.", "oneOf": [{ "$ref": "../common/ids.json#/$defs/uuid" }, { "type": "null" }] },
     "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" },
     "updated_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
   },
