@@ -12,7 +12,7 @@ CI (`schemas` job) validates each file against the 2020-12 metaschema in Ajv
 strict mode and checks every root `examples` entry
 against its schema. Run it locally with `npm run validate:schemas`.
 
-Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shared ids (`uuid`, `site_id`, `site_user_id`, `platform_account_id`, `timestamp`) live in [`common/ids.json`](common/ids.json) and are referenced, never redefined.
+Every schema's `$id` is `https://schemas.flexweb.co/<path under schemas/>`; shared ids (`uuid`, `id`, `site_id`, `site_user_id`, `platform_account_id`, `timestamp`, `app_id`) live in [`common/ids.json`](common/ids.json) and are referenced, never redefined.
 
 ## Identifiers and layout
 

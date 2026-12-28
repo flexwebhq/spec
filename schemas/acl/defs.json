@@ -3,12 +3,6 @@
   "$id": "https://schemas.flexweb.co/acl/defs.json",
   "title": "ACL shared definitions",
   "$defs": {
-    "app_id": {
-      "description": "Installed app id, e.g. `quotiva`.",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*$",
-      "maxLength": 64
-    },
     "permission": {
       "description": "`<app>.<resource>.<action>` for app permissions; core permissions use `<resource>.<action>` (`usuarios.invitar`, `roles.editar`, `auditoria.ver`, `usuarios.ver_como`, `sitio.ajustes`).",
       "type": "string",
