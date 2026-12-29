@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://spec.flexweb.co/schemas/identity/site-user.json",
+  "$id": "https://schemas.flexweb.co/identity/site-user.json",
   "title": "Site user",
   "description": "An account of a person inside one site. Independent from every other site: the same email may exist in another site with other credentials, and no API ever reveals it.",
   "type": "object",
   "required": ["id", "site_id", "email", "email_verified_at", "username", "phone", "status", "external", "person_key", "created_at", "updated_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "ids.json#/$defs/site_user_id" },
-    "site_id": { "$ref": "ids.json#/$defs/site_id" },
-    "email": { "$ref": "ids.json#/$defs/email", "description": "Unique per site (with site_id)." },
-    "email_verified_at": { "oneOf": [{ "$ref": "ids.json#/$defs/timestamp" }, { "type": "null" }] },
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "email": { "$ref": "defs.json#/$defs/email", "description": "Unique per site (with site_id)." },
+    "email_verified_at": { "oneOf": [{ "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }, { "type": "null" }] },
     "username": {
       "type": ["string", "null"],
       "pattern": "^[a-z0-9][a-z0-9._-]{2,31}$",
@@ -18,7 +18,7 @@
     },
     "display_name": { "type": ["string", "null"], "maxLength": 120 },
     "phone": {
-      "oneOf": [{ "$ref": "ids.json#/$defs/phone" }, { "type": "null" }],
+      "oneOf": [{ "$ref": "defs.json#/$defs/phone" }, { "type": "null" }],
       "description": "Contact phone. Never unique: several users may share it. Code delivery and phone login use phone_channels."
     },
     "status": {
@@ -27,11 +27,11 @@
     },
     "external": { "type": "boolean", "description": "External user (e.g. a client): minimal roles, never core permissions." },
     "person_key": {
-      "oneOf": [{ "$ref": "ids.json#/$defs/person_key" }, { "type": "null" }],
+      "oneOf": [{ "$ref": "defs.json#/$defs/person_key" }, { "type": "null" }],
       "description": "Null until the email is verified; cleared when the email changes and set again on verification. Platform only."
     },
-    "created_at": { "$ref": "ids.json#/$defs/timestamp" },
-    "updated_at": { "$ref": "ids.json#/$defs/timestamp" }
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
   },
   "allOf": [
     { "if": { "properties": { "email_verified_at": { "type": "null" } } }, "then": { "properties": { "person_key": { "type": "null" } } } },

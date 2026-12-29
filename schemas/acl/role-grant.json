@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/role-grant.json",
+  "title": "Role grant (table `role_grants`)",
+  "description": "One checked cell of a role's matrix: a permission with its scope and effect. Each grant names one action, so a role can give one action of a row a different scope. A resource with `require_rule: true` in its manifest is never granted with a `null` scope (checked by the core against the manifest).",
+  "type": "object",
+  "required": ["id", "site_id", "role_id", "permission", "effect", "scope", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
+    "role_id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "permission": { "$ref": "defs.json#/$defs/permission" },
+    "effect": { "description": "`deny` always wins over any `allow` (see evaluation.md).", "enum": ["allow", "deny"] },
+    "scope": { "$ref": "defs.json#/$defs/scope" },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "id": "7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "propios", "created_at": "2026-12-01T09:00:00Z" },
+    { "id": "8e9f0a1b-2c3d-4e4f-9a5b-6c7d8e9f0a1b", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "permission": "quotiva.cliente.ver", "effect": "allow", "scope": { "record_group": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e" }, "created_at": "2026-12-02T09:00:00Z" },
+    { "id": "9f0a1b2c-3d4e-4f5a-8b6c-7d8e9f0a1b2c", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "permission": "quotiva.cliente.exportar", "effect": "deny", "scope": null, "created_at": "2026-12-02T09:00:00Z" },
+    { "id": "0a1b2c3d-4e5f-4a6b-9c7d-8e9f0a1b2c3d", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "role_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "permission": "usuarios.invitar", "effect": "allow", "scope": null, "created_at": "2026-12-01T09:00:00Z" }
+  ]
+}

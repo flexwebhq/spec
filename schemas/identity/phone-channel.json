@@ -1,24 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://spec.flexweb.co/schemas/identity/phone-channel.json",
+  "$id": "https://schemas.flexweb.co/identity/phone-channel.json",
   "title": "Phone channel",
   "description": "A phone number of a site user and what it may be used for. Several users of the same site may share a number; when a code sent to a shared number is verified, the runtime shows an account selector with minimal data.",
   "type": "object",
   "required": ["id", "site_id", "site_user_id", "phone", "transport", "verified_at", "use_notification", "use_two_factor", "use_login_code", "use_recovery", "use_login_identifier", "created_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "ids.json#/$defs/uuid" },
-    "site_id": { "$ref": "ids.json#/$defs/site_id" },
-    "site_user_id": { "$ref": "ids.json#/$defs/site_user_id" },
-    "phone": { "$ref": "ids.json#/$defs/phone" },
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/uuid" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "site_user_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id" },
+    "phone": { "$ref": "defs.json#/$defs/phone" },
     "transport": { "enum": ["sms", "whatsapp"] },
-    "verified_at": { "oneOf": [{ "$ref": "ids.json#/$defs/timestamp" }, { "type": "null" }] },
+    "verified_at": { "oneOf": [{ "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }, { "type": "null" }] },
     "use_notification": { "type": "boolean" },
     "use_two_factor": { "type": "boolean", "description": "Fallback second factor; passkeys and authenticator apps are preferred (SIM-swap risk)." },
     "use_login_code": { "type": "boolean" },
     "use_recovery": { "type": "boolean" },
     "use_login_identifier": { "type": "boolean", "description": "The number identifies the user at login; with a shared number the account selector applies." },
-    "created_at": { "$ref": "ids.json#/$defs/timestamp" }
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
   },
   "allOf": [
     {

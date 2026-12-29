@@ -1,10 +1,11 @@
 # Identity schemas
 
-Who a person is in Flexweb. `$id` base: `https://spec.flexweb.co/schemas/identity/`.
+Who a person is in Flexweb. `$id` base: `https://schemas.flexweb.co/identity/`. Shared ids (`uuid`, `site_id`,
+`site_user_id`, `platform_account_id`, `timestamp`) come from [`../common/ids.json`](../common/ids.json).
 
 | Schema | Table | Exposure | Contents |
 | --- | --- | --- | --- |
-| [`ids.json`](ids.json) | — | — | Shared ids (`site_id`, `site_user_id`, `platform_account_id`, `directory_id`), timestamp, email, phone, person key |
+| [`defs.json`](defs.json) | — | — | `directory_id`, normalized email, E.164 phone, person key |
 | [`site-user.json`](site-user.json) | `site_users` | site (`person_key` platform only) | Account of a person inside one site |
 | [`user-credential.json`](user-credential.json) | `user_credentials` | internal | Password hash, passkeys, TOTP, linked identities (Google) |
 | [`phone-channel.json`](phone-channel.json) | `phone_channels` | site | Phone of a site user and its allowed uses |
@@ -49,4 +50,4 @@ Each table comes from the schema's `x-flexweb-table` (see [`../README.md`](../RE
   allow many NULLs in all four engines.
 - `site_users.(site_id, phone)` and `phone_channels.(site_id, phone)` are
   plain indexes. A `UNIQUE` on a phone column is non-conformant.
-- Foreign keys to `sites` reference the sites table of the ACL schemas.
+- Foreign keys to `sites` reference the table of `../core/site.json` (ACL schemas).

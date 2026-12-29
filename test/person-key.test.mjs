@@ -19,6 +19,9 @@ const ajv = new Ajv2020({ strict: true, strictTypes: false, allErrors: true });
 addFormats(ajv);
 ajv.addKeyword({ keyword: 'x-flexweb-table', schemaType: 'object' });
 Object.values(schemas).forEach((s) => ajv.addSchema(s));
+readdirSync(dir('schemas/common'))
+  .filter((f) => f.endsWith('.json'))
+  .forEach((f) => ajv.addSchema(read(dir('schemas/common') + f)));
 
 // Normative derivation from schemas/identity/person-key.md, written independently of the vectors.
 const normalize = (email) =>
@@ -51,7 +54,7 @@ for (const v of vectors) {
       person_key: v.input.email_verified ? personKey(v.input.instance_key, email) : null,
     }));
     assert.deepEqual(v.expected.results, results);
-    const keyFormat = ajv.getSchema(`${schemas.ids.$id}#/$defs/person_key`);
+    const keyFormat = ajv.getSchema(`${schemas.defs.$id}#/$defs/person_key`);
     for (const r of results) if (r.person_key) assert.ok(keyFormat(r.person_key), r.person_key);
   });
 }

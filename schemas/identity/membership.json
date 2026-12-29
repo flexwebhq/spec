@@ -1,23 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://spec.flexweb.co/schemas/identity/membership.json",
+  "$id": "https://schemas.flexweb.co/identity/membership.json",
   "title": "Membership",
   "description": "A platform account working in one site. It acts through its own site user in that site; the roles of that site are role assignments of that site user (ACL schemas), so the ACL always evaluates site users. Platform API only.",
   "type": "object",
   "required": ["id", "platform_account_id", "site_id", "site_user_id", "directory_id", "status", "created_at", "updated_at"],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "ids.json#/$defs/uuid" },
-    "platform_account_id": { "$ref": "ids.json#/$defs/platform_account_id" },
-    "site_id": { "$ref": "ids.json#/$defs/site_id" },
-    "site_user_id": { "$ref": "ids.json#/$defs/site_user_id", "description": "The site user this membership acts as. Its credentials belong to the platform account." },
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/uuid" },
+    "platform_account_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/platform_account_id" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "site_user_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id", "description": "The site user this membership acts as. Its credentials belong to the platform account." },
     "directory_id": {
-      "oneOf": [{ "$ref": "ids.json#/$defs/directory_id" }, { "type": "null" }],
+      "oneOf": [{ "$ref": "defs.json#/$defs/directory_id" }, { "type": "null" }],
       "description": "Set when the site shares a directory with other sites of the same company."
     },
     "status": { "enum": ["active", "suspended", "revoked"], "description": "Anything but active denies everything in the site." },
-    "created_at": { "$ref": "ids.json#/$defs/timestamp" },
-    "updated_at": { "$ref": "ids.json#/$defs/timestamp" }
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
   },
   "x-flexweb-table": {
     "name": "memberships",
