@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/record-group-member.json",
+  "title": "Record group member (table `record_group_members`)",
+  "description": "One record in a record group. Adding or removing a member changes access on the next request and increments the site's `acl_version`. Key: (site_id, record_group_id, record_id).",
+  "type": "object",
+  "required": ["site_id", "record_group_id", "record_id", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
+    "record_group_id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "record_id": { "$ref": "../common/ids.json#/$defs/uuid", "description": "Id of a record of the group's resource." },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "record_group_id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e", "record_id": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f", "created_at": "2026-12-01T09:00:00Z" }
+  ]
+}
