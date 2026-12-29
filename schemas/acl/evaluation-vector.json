@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/evaluation-vector.json",
+  "title": "ACL evaluation test vector",
+  "description": "A conformance case of category `acl` (conformance/acl/). `input` is the ACL state of one site plus one request; `expected` is the normative result of evaluation.md. Ids in vectors are opaque strings.",
+  "type": "object",
+  "required": ["id", "description", "input", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^acl\\.[a-z0-9]+(-[a-z0-9]+)*$" },
+    "description": { "type": "string", "minLength": 1 },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "input": { "$ref": "#/$defs/input" },
+    "expected": { "$ref": "#/$defs/expected" }
+  },
+  "$defs": {
+    "ref": { "type": "string", "minLength": 1 },
+    "refs": { "type": "array", "items": { "$ref": "#/$defs/ref" }, "uniqueItems": true },
+    "input": {
+      "type": "object",
+      "required": ["now", "site", "user", "roles", "assignments", "manifest", "request"],
+      "additionalProperties": false,
+      "properties": {
+        "now": { "$ref": "../common/ids.json#/$defs/timestamp" },
+        "site": { "type": "object", "required": ["id", "acl_version"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/ref" }, "acl_version": { "type": "integer", "minimum": 0 } } },
+        "user": {
+          "type": "object",
+          "required": ["id", "site_id", "status", "external"],
+          "additionalProperties": false,
+          "properties": { "id": { "$ref": "#/$defs/ref" }, "site_id": { "$ref": "#/$defs/ref" }, "status": { "enum": ["active", "suspended", "unverified"] }, "external": { "type": "boolean" } }
+        },
+        "groups": { "type": "array", "items": { "type": "object", "required": ["id", "members"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/ref" }, "members": { "$ref": "#/$defs/refs" } } } },
+        "record_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "site_id", "resource", "members"],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "#/$defs/ref" }, "site_id": { "$ref": "#/$defs/ref" }, "resource": { "$ref": "defs.json#/$defs/resource" }, "members": { "$ref": "#/$defs/refs" } }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "grants"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/ref" },
+              "grants": { "type": "array", "items": { "type": "object", "required": ["permission", "effect", "scope"], "additionalProperties": false, "properties": { "permission": { "$ref": "defs.json#/$defs/permission" }, "effect": { "enum": ["allow", "deny"] }, "scope": { "oneOf": [{ "type": "null" }, { "$ref": "defs.json#/$defs/name" }, { "type": "object", "required": ["record_group"], "additionalProperties": false, "properties": { "record_group": { "$ref": "#/$defs/ref" } } }] } } } },
+              "field_grants": { "type": "array", "items": { "type": "object", "required": ["resource", "sensitive_group"], "additionalProperties": false, "properties": { "resource": { "$ref": "defs.json#/$defs/resource" }, "sensitive_group": { "$ref": "defs.json#/$defs/name" } } } }
+            }
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role_id"],
+            "additionalProperties": false,
+            "properties": { "role_id": { "$ref": "#/$defs/ref" }, "site_user_id": { "$ref": "#/$defs/ref" }, "group_id": { "$ref": "#/$defs/ref" }, "expires_at": { "oneOf": [{ "$ref": "../common/ids.json#/$defs/timestamp" }, { "type": "null" }] } },
+            "oneOf": [{ "properties": { "site_user_id": true }, "required": ["site_user_id"] }, { "properties": { "group_id": true }, "required": ["group_id"] }]
+          }
+        },
+        "manifest": {
+          "description": "The installed manifest fragment evaluation needs, keyed by `<app>.<resource>`. The full manifest schema is a separate contract.",
+          "type": "object",
+          "required": ["resources"],
+          "additionalProperties": false,
+          "properties": {
+            "resources": {
+              "type": "object",
+              "propertyNames": { "$ref": "defs.json#/$defs/resource" },
+              "additionalProperties": {
+                "type": "object",
+                "required": ["require_rule", "scopes"],
+                "additionalProperties": false,
+                "properties": {
+                  "require_rule": { "type": "boolean" },
+                  "scopes": { "type": "object", "propertyNames": { "$ref": "defs.json#/$defs/name" }, "additionalProperties": { "$ref": "where-tree.json" } },
+                  "sensitive_groups": { "type": "object", "propertyNames": { "$ref": "defs.json#/$defs/name" }, "additionalProperties": { "$ref": "#/$defs/refs" } }
+                }
+              }
+            }
+          }
+        },
+        "cache": { "description": "Entries already in the effective-permission cache when the request arrives.", "type": "array", "items": { "type": "object", "required": ["key"], "properties": { "key": { "type": "string" } } } },
+        "request": { "type": "object", "required": ["permission"], "additionalProperties": false, "properties": { "permission": { "$ref": "defs.json#/$defs/permission" } } }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["allowed", "reason", "where"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed": { "type": "boolean" },
+        "reason": { "enum": ["granted", "site_mismatch", "account_inactive", "denied", "no_grant", "evaluation_error"] },
+        "where": { "$ref": "where-tree.json" },
+        "stripped_fields": { "$ref": "#/$defs/refs" },
+        "cache_key": { "type": "string" }
+      }
+    }
+  }
+}
