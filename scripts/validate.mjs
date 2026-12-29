@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validates the spec repository contents.
 //
-//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files (+ their root `examples`)
+//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files (+ x-flexweb-table and root `examples`)
 //   node scripts/validate.mjs openapi <dir>          OpenAPI 3.1 documents (+ Redocly lint)
 //   node scripts/validate.mjs conformance <dir>      golden case files against conformance/case.schema.json
 //
@@ -32,15 +32,71 @@ function readDocument(file) {
   return file.endsWith('.json') ? JSON.parse(text) : parseYaml(text);
 }
 
+// Storage annotation of a record schema: the table it maps to and its keys. Engines derive DDL from it.
+const TABLE_KEYWORD = 'x-flexweb-table';
+const COLUMNS = { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'string', pattern: '^[a-z][a-z0-9_]*$' } };
+const TABLE_SCHEMA = {
+  type: 'object',
+  required: ['name', 'primaryKey'],
+  additionalProperties: false,
+  properties: {
+    name: { type: 'string', pattern: '^[a-z][a-z0-9_]*$' },
+    primaryKey: COLUMNS,
+    unique: { type: 'array', items: COLUMNS },
+    indexes: { type: 'array', items: COLUMNS },
+    foreignKeys: {
+      type: 'array',
+      items: {
+        type: 'object',
+        required: ['columns', 'references'],
+        additionalProperties: false,
+        properties: {
+          columns: COLUMNS,
+          references: {
+            type: 'object',
+            required: ['table', 'columns'],
+            additionalProperties: false,
+            properties: { table: { type: 'string', pattern: '^[a-z][a-z0-9_]*$' }, columns: COLUMNS },
+          },
+          onDelete: { enum: ['cascade', 'restrict', 'set_null'] },
+        },
+      },
+    },
+    exposure: { enum: ['site', 'platform', 'internal'] },
+    platformOnly: COLUMNS,
+  },
+};
+
 function newAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false });
   addFormats(ajv);
+  ajv.addKeyword({ keyword: TABLE_KEYWORD, schemaType: 'object' });
   return ajv;
+}
+
+const validateTable = new Ajv2020({ allErrors: true, strict: true }).compile(TABLE_SCHEMA);
+
+function tableProblems(schema) {
+  const table = schema[TABLE_KEYWORD];
+  if (table === undefined) return [];
+  if (!validateTable(table)) return [`invalid ${TABLE_KEYWORD}: ${formatErrors(validateTable.errors)}`];
+  const known = new Set(Object.keys(schema.properties ?? {}));
+  const named = [
+    ['primaryKey', [table.primaryKey]],
+    ['unique', table.unique ?? []],
+    ['indexes', table.indexes ?? []],
+    ['foreignKeys', (table.foreignKeys ?? []).map((fk) => fk.columns)],
+    ['platformOnly', table.platformOnly ? [table.platformOnly] : []],
+  ];
+  return named.flatMap(([key, lists]) =>
+    [...new Set(lists.flat())].filter((c) => !known.has(c)).map((c) => `${TABLE_KEYWORD}.${key} names unknown column "${c}"`),
+  );
 }
 
 function formatErrors(errors) {
   return errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ');
 }
+
 
 function validateSchemas(paths) {
   const files = paths.flatMap((path) => listFiles(path, ['.json']));
@@ -62,6 +118,11 @@ function validateSchemas(paths) {
     }
     if (!ajv.validateSchema(schema)) {
       problems.push(`${file}: not a valid 2020-12 schema: ${formatErrors(ajv.errors)}`);
+      continue;
+    }
+    const tableIssues = tableProblems(schema);
+    if (tableIssues.length > 0) {
+      problems.push(...tableIssues.map((issue) => `${file}: ${issue}`));
       continue;
     }
     try {

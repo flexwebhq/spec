@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/note.json",
+  "type": "object",
+  "properties": { "id": { "type": "string" }, "site_id": { "type": "string" } },
+  "x-flexweb-table": { "name": "notes", "primaryKey": ["id"], "unique": [["site_id", "slug"]] }
+}
