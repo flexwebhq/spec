@@ -1,0 +1,26 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "identity.person-key-rotation",
+  "description": "A new instance key (new key id) gives a different key for the same address.",
+  "tags": [
+    "person-key"
+  ],
+  "input": {
+    "instance_key": {
+      "id": "test-2027a",
+      "secret_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+    },
+    "email_verified": true,
+    "emails": [
+      "ana.perez@imagencorporativaypublicitaria.com"
+    ]
+  },
+  "expected": {
+    "results": [
+      {
+        "normalized_email": "ana.perez@imagencorporativaypublicitaria.com",
+        "person_key": "pk1.test-2027a.056bc6d644b16313b00ea0ab41cda50fe3e579bb4d673bf56198cd37487d18d2"
+      }
+    ]
+  }
+}

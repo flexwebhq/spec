@@ -1,0 +1,41 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "identity.person-key-distinct-addresses",
+  "description": "Dots, plus tags and domains are kept: different addresses never share a key.",
+  "tags": [
+    "person-key"
+  ],
+  "input": {
+    "instance_key": {
+      "id": "test-2026a",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    },
+    "email_verified": true,
+    "emails": [
+      "ana.perez@imagencorporativaypublicitaria.com",
+      "anaperez@imagencorporativaypublicitaria.com",
+      "ana.perez+quotiva@imagencorporativaypublicitaria.com",
+      "ana.perez@icyp.co"
+    ]
+  },
+  "expected": {
+    "results": [
+      {
+        "normalized_email": "ana.perez@imagencorporativaypublicitaria.com",
+        "person_key": "pk1.test-2026a.f52598320e86aec0a8a6fa28d81fabffe662bcf148734ece2d4585e1a9686d19"
+      },
+      {
+        "normalized_email": "anaperez@imagencorporativaypublicitaria.com",
+        "person_key": "pk1.test-2026a.5c8e93290350e2f75fbbc021a25473e0606e49ccb45f1cdb857f5f8ea01e78f7"
+      },
+      {
+        "normalized_email": "ana.perez+quotiva@imagencorporativaypublicitaria.com",
+        "person_key": "pk1.test-2026a.213b576cc6af5b145fb757a39a9504ba874c3b2e7e8580d3b748f86eabe3b9ac"
+      },
+      {
+        "normalized_email": "ana.perez@icyp.co",
+        "person_key": "pk1.test-2026a.0d4fb8f5b239a470f9f3860b8561e67dc33001ac9ce9cd4da0d9fe3ab8fd35a3"
+      }
+    ]
+  }
+}
