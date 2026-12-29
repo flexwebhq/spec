@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/acl/record-group.json",
+  "title": "Record group (table `record_groups`)",
+  "description": "A named set of records of one resource of one app (\"Zona norte\"), created by the site admin. Membership is manual (`record_group_members`); there are no conditions. Only resources declaring `record_groups: true` accept one. Not a user group.",
+  "type": "object",
+  "required": ["id", "site_id", "app", "resource", "name", "created_at", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "site_id": { "$ref": "../common/ids.json#/$defs/site_id" },
+    "app": { "$ref": "defs.json#/$defs/app_id" },
+    "resource": { "$ref": "defs.json#/$defs/name", "description": "Resource id inside the app, e.g. `cliente`." },
+    "name": { "$ref": "defs.json#/$defs/label" },
+    "description": { "$ref": "defs.json#/$defs/description" },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "id": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e", "site_id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "app": "quotiva", "resource": "cliente", "name": "Zona norte", "description": "Key accounts in the north of Bogotá.", "created_at": "2026-12-01T09:00:00Z", "updated_at": "2026-12-01T09:00:00Z" }
+  ]
+}

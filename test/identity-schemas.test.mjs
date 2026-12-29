@@ -19,6 +19,9 @@ const ajv = new Ajv2020({ strict: true, strictTypes: false, allErrors: true });
 addFormats(ajv);
 ajv.addKeyword({ keyword: 'x-flexweb-table', schemaType: 'object' });
 Object.values(schemas).forEach((s) => ajv.addSchema(s));
+readdirSync(dir('schemas/common'))
+  .filter((f) => f.endsWith('.json'))
+  .forEach((f) => ajv.addSchema(read(dir('schemas/common') + f)));
 const valid = (name, instance) => ajv.getSchema(schemas[name].$id)(instance);
 const table = (name) => schemas[name]['x-flexweb-table'];
 const example = (name, i, change) => {
