@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/identity/site-user.json",
+  "title": "Site user",
+  "description": "An account of a person inside one site. Independent from every other site: the same email may exist in another site with other credentials, and no API ever reveals it.",
+  "type": "object",
+  "required": ["id", "site_id", "email", "email_verified_at", "username", "phone", "status", "external", "person_key", "created_at", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_user_id" },
+    "site_id": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/site_id" },
+    "email": { "$ref": "defs.json#/$defs/email", "description": "Unique per site (with site_id)." },
+    "email_verified_at": { "oneOf": [{ "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }, { "type": "null" }] },
+    "username": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,31}$",
+      "description": "Optional login name, lowercase. Unique per site when set."
+    },
+    "display_name": { "type": ["string", "null"], "maxLength": 120 },
+    "phone": {
+      "oneOf": [{ "$ref": "defs.json#/$defs/phone" }, { "type": "null" }],
+      "description": "Contact phone. Never unique: several users may share it. Code delivery and phone login use phone_channels."
+    },
+    "status": {
+      "enum": ["invited", "pending_verification", "active", "suspended"],
+      "description": "Only active users pass the ACL; any other status denies everything."
+    },
+    "external": { "type": "boolean", "description": "External user (e.g. a client): minimal roles, never core permissions." },
+    "person_key": {
+      "oneOf": [{ "$ref": "defs.json#/$defs/person_key" }, { "type": "null" }],
+      "description": "Null until the email is verified; cleared when the email changes and set again on verification. Platform only."
+    },
+    "created_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "https://schemas.flexweb.co/common/ids.json#/$defs/timestamp" }
+  },
+  "allOf": [
+    { "if": { "properties": { "email_verified_at": { "type": "null" } } }, "then": { "properties": { "person_key": { "type": "null" } } } },
+    { "if": { "properties": { "status": { "const": "active" } } }, "then": { "properties": { "email_verified_at": { "type": "string" } } } }
+  ],
+  "x-flexweb-table": {
+    "name": "site_users",
+    "primaryKey": ["id"],
+    "unique": [["site_id", "email"], ["site_id", "username"]],
+    "indexes": [["site_id", "phone"], ["person_key"]],
+    "foreignKeys": [{ "columns": ["site_id"], "references": { "table": "sites", "columns": ["id"] }, "onDelete": "cascade" }],
+    "exposure": "site",
+    "platformOnly": ["person_key"]
+  },
+  "examples": [
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000101",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "email": "ana.perez@imagencorporativaypublicitaria.com",
+      "email_verified_at": "2026-12-01T14:05:00Z",
+      "username": "ana.perez",
+      "display_name": "Ana Pérez (Vendedora)",
+      "phone": "+573001112233",
+      "status": "active",
+      "external": false,
+      "person_key": "pk1.test-2026a.f52598320e86aec0a8a6fa28d81fabffe662bcf148734ece2d4585e1a9686d19",
+      "created_at": "2026-12-01T14:00:00Z",
+      "updated_at": "2026-12-01T14:05:00Z"
+    },
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000102",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "email": "carlos.ruiz@imagencorporativaypublicitaria.com",
+      "email_verified_at": "2026-12-01T15:10:00Z",
+      "username": "carlos.ruiz",
+      "display_name": "Carlos Ruiz (Gerente comercial)",
+      "phone": "+573001112233",
+      "status": "active",
+      "external": false,
+      "person_key": "pk1.test-2026a.2fa5e99585f09618222beec3080f864a27b7bc5d16fb328990815b1baa0654fe",
+      "created_at": "2026-12-01T15:00:00Z",
+      "updated_at": "2026-12-01T15:10:00Z"
+    },
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000103",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "email": "laura@acme-clientes.co",
+      "email_verified_at": "2026-12-03T09:30:00Z",
+      "username": null,
+      "display_name": "Laura Gómez (Acme, cliente)",
+      "phone": null,
+      "status": "active",
+      "external": true,
+      "person_key": "pk1.test-2026a.b503ea742d41b00187ab76bba7a06ee6767c88a3c3f82ce93b0dd1af3dbae262",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:30:00Z"
+    },
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000104",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "email": "nuevo.vendedor@imagencorporativaypublicitaria.com",
+      "email_verified_at": null,
+      "username": null,
+      "display_name": null,
+      "phone": null,
+      "status": "invited",
+      "external": false,
+      "person_key": null,
+      "created_at": "2026-12-10T08:00:00Z",
+      "updated_at": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "0194f0a0-0000-7000-8000-000000000105",
+      "site_id": "0194f0a0-0000-7000-8000-000000000001",
+      "email": "diana@ximware.com",
+      "email_verified_at": "2026-11-21T08:00:00Z",
+      "username": "diana.ximware",
+      "display_name": "Diana Torres (Ximware)",
+      "phone": null,
+      "status": "active",
+      "external": false,
+      "person_key": "pk1.test-2026a.6cb09428b55df095fdfc490ecb464418e8872d04a8c92258290c36400a4b73e8",
+      "created_at": "2026-11-21T08:00:00Z",
+      "updated_at": "2026-11-21T08:00:00Z"
+    }
+  ]
+}
