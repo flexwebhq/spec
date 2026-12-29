@@ -1,0 +1,41 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "acl.acl-version-invalidation",
+  "description": "After a revocation the site acl_version moved from 42 to 43, so the cached entry under 42 is never read and the request is denied.",
+  "input": {
+    "now": "2026-12-28T10:00:00Z",
+    "site": { "id": "s-icyp", "acl_version": 43 },
+    "user": { "id": "u-ana", "site_id": "s-icyp", "status": "active", "external": false },
+    "roles": [
+      {
+        "id": "r-gerente",
+        "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "todos" }]
+      }
+    ],
+    "assignments": [{ "role_id": "r-gerente", "site_user_id": "u-ana" }],
+    "cache": [
+      {
+        "key": "acl:s-icyp:42:u-ana",
+        "grants": [{ "permission": "quotiva.cliente.exportar", "effect": "allow", "scope": "todos" }]
+      }
+    ],
+    "manifest": {
+      "resources": {
+        "quotiva.cliente": {
+          "require_rule": true,
+          "scopes": {
+            "propios": { "field": "owner_id", "op": "eq", "value": "$user.id" },
+            "mi_equipo": { "field": "team_id", "op": "in", "value": "$user.group_ids" },
+            "todos": true
+          },
+          "sensitive_groups": {
+            "costo_margen": ["descuento_maximo", "margen"],
+            "datos_personales": ["documento", "notas_internas"]
+          }
+        }
+      }
+    },
+    "request": { "permission": "quotiva.cliente.exportar" }
+  },
+  "expected": { "allowed": false, "reason": "no_grant", "where": false, "cache_key": "acl:s-icyp:43:u-ana" }
+}

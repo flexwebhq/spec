@@ -1,0 +1,42 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "acl.deny-wins",
+  "description": "An explicit deny in one role wins over an allow for the same permission in another role.",
+  "input": {
+    "now": "2026-12-28T10:00:00Z",
+    "site": { "id": "s-icyp", "acl_version": 42 },
+    "user": { "id": "u-ana", "site_id": "s-icyp", "status": "active", "external": false },
+    "roles": [
+      {
+        "id": "r-gerente",
+        "grants": [{ "permission": "quotiva.cliente.exportar", "effect": "allow", "scope": "todos" }]
+      },
+      {
+        "id": "r-sin-exportar",
+        "grants": [{ "permission": "quotiva.cliente.exportar", "effect": "deny", "scope": null }]
+      }
+    ],
+    "assignments": [
+      { "role_id": "r-gerente", "site_user_id": "u-ana" },
+      { "role_id": "r-sin-exportar", "site_user_id": "u-ana" }
+    ],
+    "manifest": {
+      "resources": {
+        "quotiva.cliente": {
+          "require_rule": true,
+          "scopes": {
+            "propios": { "field": "owner_id", "op": "eq", "value": "$user.id" },
+            "mi_equipo": { "field": "team_id", "op": "in", "value": "$user.group_ids" },
+            "todos": true
+          },
+          "sensitive_groups": {
+            "costo_margen": ["descuento_maximo", "margen"],
+            "datos_personales": ["documento", "notas_internas"]
+          }
+        }
+      }
+    },
+    "request": { "permission": "quotiva.cliente.exportar" }
+  },
+  "expected": { "allowed": false, "reason": "denied", "where": false, "cache_key": "acl:s-icyp:42:u-ana" }
+}

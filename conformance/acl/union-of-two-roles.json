@@ -1,0 +1,60 @@
+{
+  "$schema": "../case.schema.json",
+  "id": "acl.union-of-two-roles",
+  "description": "Two roles grant the same permission with different scopes; the user sees the union (OR) of both.",
+  "input": {
+    "now": "2026-12-28T10:00:00Z",
+    "site": { "id": "s-icyp", "acl_version": 42 },
+    "user": { "id": "u-ana", "site_id": "s-icyp", "status": "active", "external": false },
+    "groups": [{ "id": "g-bogota", "members": ["u-ana"] }],
+    "record_groups": [{ "id": "rg-norte", "site_id": "s-icyp", "resource": "quotiva.cliente", "members": ["c-2", "c-1"] }],
+    "roles": [
+      {
+        "id": "r-vendedor",
+        "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": "propios" }]
+      },
+      {
+        "id": "r-zona-norte",
+        "grants": [{ "permission": "quotiva.cliente.ver", "effect": "allow", "scope": { "record_group": "rg-norte" } }]
+      }
+    ],
+    "assignments": [
+      { "role_id": "r-vendedor", "site_user_id": "u-ana", "expires_at": null },
+      { "role_id": "r-zona-norte", "group_id": "g-bogota" }
+    ],
+    "manifest": {
+      "resources": {
+        "quotiva.cliente": {
+          "require_rule": true,
+          "scopes": {
+            "propios": { "field": "owner_id", "op": "eq", "value": "$user.id" },
+            "mi_equipo": { "field": "team_id", "op": "in", "value": "$user.group_ids" },
+            "todos": true
+          },
+          "sensitive_groups": {
+            "costo_margen": ["descuento_maximo", "margen"],
+            "datos_personales": ["documento", "notas_internas"]
+          }
+        }
+      }
+    },
+    "request": { "permission": "quotiva.cliente.ver" }
+  },
+  "expected": {
+    "allowed": true,
+    "reason": "granted",
+    "where": {
+      "all": [
+        {
+          "any": [
+            { "field": "id", "op": "in", "value": ["c-1", "c-2"] },
+            { "field": "owner_id", "op": "eq", "value": "u-ana" }
+          ]
+        },
+        { "field": "site_id", "op": "eq", "value": "s-icyp" }
+      ]
+    },
+    "stripped_fields": ["descuento_maximo", "documento", "margen", "notas_internas"],
+    "cache_key": "acl:s-icyp:42:u-ana"
+  }
+}
