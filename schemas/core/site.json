@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.flexweb.co/core/site.json",
+  "title": "Site",
+  "description": "A site: the unit of tenancy. Only the fields the ACL needs are defined here; domains, settings and branding are added by their own issues.",
+  "type": "object",
+  "required": ["id", "name", "acl_version", "created_at", "updated_at"],
+  "properties": {
+    "id": { "$ref": "../common/ids.json#/$defs/uuid" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "acl_version": {
+      "description": "Incremented on every change of roles, grants, groups, record groups, users or installed manifests of the site. Part of every ACL cache key (see acl/evaluation.md).",
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": { "$ref": "../common/ids.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "../common/ids.json#/$defs/timestamp" }
+  },
+  "examples": [
+    { "id": "6f1d2c3b-0a4e-4b5f-8c6d-7e8f9a0b1c2d", "name": "ICYP", "acl_version": 42, "created_at": "2026-12-01T09:00:00Z", "updated_at": "2026-12-28T10:00:00Z" }
+  ]
+}

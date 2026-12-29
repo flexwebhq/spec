@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validates the spec repository contents.
 //
-//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files, their x-flexweb-table and examples
+//   node scripts/validate.mjs schemas <path...>      JSON Schema 2020-12 files (+ x-flexweb-table and root `examples`)
 //   node scripts/validate.mjs openapi <dir>          OpenAPI 3.1 documents (+ Redocly lint)
 //   node scripts/validate.mjs conformance <dir>      golden case files against conformance/case.schema.json
 //
@@ -97,6 +97,7 @@ function formatErrors(errors) {
   return errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ');
 }
 
+
 function validateSchemas(paths) {
   const files = paths.flatMap((path) => listFiles(path, ['.json']));
   const problems = [];
@@ -126,14 +127,15 @@ function validateSchemas(paths) {
     }
     try {
       ajv.addSchema(schema, schema.$id ? undefined : file);
-      loaded.push({ file, key: schema.$id ?? file, examples: schema.examples ?? [] });
+      loaded.push({ file, key: schema.$id ?? file });
     } catch (err) {
       problems.push(`${file}: ${err.message}`);
     }
   }
 
-  // Compile after every schema is registered so cross-file $ref resolve, then check the examples.
-  for (const { file, key, examples } of loaded) {
+  // Compile after every schema is registered so cross-file $ref resolve,
+  // then check that each root-level example instance matches its own schema.
+  for (const { file, key } of loaded) {
     let validate;
     try {
       validate = ajv.getSchema(key);
@@ -141,8 +143,11 @@ function validateSchemas(paths) {
       problems.push(`${file}: ${err.message}`);
       continue;
     }
+    const examples = validate.schema.examples ?? [];
     examples.forEach((example, i) => {
-      if (!validate(example)) problems.push(`${file}: examples[${i}] does not match the schema: ${formatErrors(validate.errors)}`);
+      if (!validate(example)) {
+        problems.push(`${file}: examples[${i}] does not match the schema: ${formatErrors(validate.errors)}`);
+      }
     });
   }
   return { files, problems };
